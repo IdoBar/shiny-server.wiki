@@ -1,0 +1,59 @@
+# Shinotate
+A shiny server app to deliver processed and annotated transcriptome data stored in [Trinotate](https://trinotate.github.io/) databases
+
+## Main features
+* Provide basic summarised information (sequences, annotation, expression)  
+* Provide basic plotting (expression)  
+
+## Implementation
+### Hosting
+* Shiny server hosted on a cloud-service (AWS, **NECTAR**, DigitalOcean, etc.) - see [details](http://deanattali.com/2015/05/09/setup-rstudio-shiny-server-digital-ocean/)  
+* Enable user authentication and secure connection (TLS/SSL) - either implemented through `nginx` (see this [guide](https://www.r-bloggers.com/add-authentication-to-shiny-server-with-nginx/)), or can be hosted by a third-party service, such as [Auth0](https://auth0.com/blog/adding-authentication-to-shiny-server/)  
+* Mount analysis servers to the cloud-server using `sshfs` - see [details](https://www.digitalocean.com/community/tutorials/how-to-use-sshfs-to-mount-remote-file-systems-over-ssh) (currently not implemented due to performance and stability issues)  
+
+### Data Preparation
+Shinotate connects to a Trinotate `.sqlite` database and assumes that it had been populated with BLAST, GO, KEGG and PFam annotations, following the steps detailed in the documentation. Often (specially when analysing non-model species), a custom BLAST is performed against the general non-redundant nucleotide and protein NCBI databases (nt/nr, respectively). Shinotate can use these additional annotation tables and they should be loaded into the Trinotate database, as follows:
+   
+1. Annotate the predicted protein/nucleotide sequences against the chosen database with BLASTp/BLASTn.  
+2. Make sure to use `-outfmt 6` (tabular, additional fields are optional), a meaningful E-value and just one hit per query.  
+3. Create a table for the custom BLAST results and import the results table into it.  
+4. Add to the same table any additional BLAST results
+
+```
+# Run BLASTp on transdecoder predicted proteins
+blastp -db nr -outfmt "6 std stitle staxids sscinames scomnames" -max_target_seqs 1 -max_hsps 1 -evalue 1e-7 -query input.fasta.transdecoder.pep -num_threads 4 > output.blastp.nr.outfmt6
+# load BLASTp results to Trinotate
+printf "BEGIN TRANSACTION;\n\
+CREATE TABLE Blast_tax (TrinityID, Accession,PercentIdentity REAL, length INT, MisMatch INT,GapOpen INT,\
+QueryStart REAL,QueryEnd REAL,SubjecttStart REAL,SubjectEnd REAL,Evalue REAL,BitScore REAL, Description, \
+Tax_id, Tax_name, Common_name);\n\
+.import output.blastp.nr.outfmt6 Blast_tax\n\
+ALTER TABLE Blast_tax ADD COLUMN DatabaseSource varchar default '';\n\
+UPDATE Blast_tax SET DatabaseSource='nr' WHERE DatabaseSource='';\n\
+CREATE INDEX Blast_tax_ID_idx ON Blast_tax (TrinityId, BitScore);\n\
+COMMIT;\n" | sqlite Trinotate.sqlite
+
+# Load BLASTn results to Trinotate (ignore import warnings about number of columns)
+printf "BEGIN TRANSACTION;\n\
+.import input.fasta.blastn.nt.outfmt6 Blast_tax\n\
+UPDATE Blast_tax SET DatabaseSource='nt' WHERE DatabaseSource='';\n\
+COMMIT;\n" | sqlite Trinotate.sqlite
+```
+### Homepage
+* Select from available transcriptomes   
+* Provide basic information on Trinity and Trinotate versions, analysis pipeline, etc.    
+
+### Data presentation
+#### Metadata
+* Experimental design  
+* Analysis methods (Rmarkdown)  
+
+#### Transcript information  
+* Select from available transcriptomes  
+* Allow filtering based on keyword/transcript/gene  
+* Download selected sequences or annotation table  
+
+#### Expression
+* Show selected transcript expression (in a table and graph)  
+* Allow consolidating multiple transcripts under one gene name/symbol   
+
