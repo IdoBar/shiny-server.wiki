@@ -25,13 +25,13 @@ blastp -db nr -outfmt "6 std stitle staxids sscinames scomnames" -max_target_seq
 
 # load BLASTp results to Trinotate
 printf "BEGIN TRANSACTION;\n\
-CREATE TABLE Blast_tax (TrinityId, Accession,PercentIdentity REAL, length INT, MisMatch INT,GapOpen INT,\
+CREATE TABLE Blast_tax (TrinityID, Accession,PercentIdentity REAL, length INT, MisMatch INT,GapOpen INT,\
 QueryStart REAL,QueryEnd REAL,SubjecttStart REAL,SubjectEnd REAL,Evalue REAL,BitScore REAL, Description, \
 Tax_id, Tax_name, Common_name);\n\
 .import output.blastp.nr.outfmt6 Blast_tax\n\
 ALTER TABLE Blast_tax ADD COLUMN DatabaseSource varchar default '';\n\
 UPDATE Blast_tax SET DatabaseSource='nr' WHERE DatabaseSource='';\n\
-CREATE INDEX Blast_tax_ID_idx ON Blast_tax (TrinityId, BitScore);\n\
+CREATE INDEX Blast_tax_ID_idx ON Blast_tax (TrinityID, BitScore);\n\
 COMMIT;\n" | sqlite Trinotate.sqlite
 
 # Load BLASTn results to Trinotate (ignore import warnings about number of columns)
@@ -41,7 +41,7 @@ UPDATE Blast_tax SET DatabaseSource='nt' WHERE DatabaseSource='';\n\
 COMMIT;\n" | sqlite Trinotate.sqlite
 ```
 
-Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well. Make sure to use `TrinityId` as the sequence/protein identifier.  
+Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well. Make sure to use `TrinityID` as the sequence/protein identifier.  
 
 Once all annotation tables were loaded, additional experimental and expression information need to be addressed. (experimental groups, count matrices, differential expression, clustering, etc.). 
 
