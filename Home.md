@@ -12,12 +12,12 @@ A shiny server app to deliver processed and annotated transcriptome data stored 
 * Mount analysis servers to the cloud-server using `sshfs` - see [details](https://www.digitalocean.com/community/tutorials/how-to-use-sshfs-to-mount-remote-file-systems-over-ssh) (currently not implemented due to performance and stability issues)  
 
 ### Data Preparation
-Shinotate connects to a Trinotate `.sqlite` database and assumes that it had been populated with the standard BLAST, GO and Pfam annotations, following the steps detailed in the Trinotate documentation. Often (specially when analysing non-model species), a custom BLAST is performed against the general non-redundant nucleotide and protein NCBI databases (nt/nr, respectively). Shinotate can use these additional annotation tables and they should be loaded into the Trinotate database, as follows:
+Shinotate connects to a Trinotate `.sqlite` database and assumes that it had been populated with the standard BLAST, GO and Pfam annotations, following the steps detailed in the Trinotate documentation. Shinotate will present by default the standard BLAST annotation table, but quite often (specially when analysing non-model species), a custom BLAST is performed against the general non-redundant nucleotide and protein NCBI databases (nt/nr, respectively). Shinotate can use these additional annotation tables and they should be loaded into the Trinotate database, as follows:
    
-1. Annotate the predicted protein/nucleotide sequences against the chosen database with BLASTp/BLASTn.  
-2. Make sure to use `-outfmt 6` (tabular, additional fields are optional), a meaningful E-value and just one hit per query (see example below).  
-3. Create a table for the custom BLAST results and import the results table into it.  
-4. Add to the same table any additional BLAST results
+1. Annotate the predicted protein/nucleotide sequences against the chosen database with BLASTp/BLASTn  
+2. Make sure to use `-outfmt 6` (tabular, additional fields such as taxonomy groups are optional)  
+3. Create a table for the custom BLAST results and import the results table into it  
+4. Add to the same table any additional BLAST results and populate the `DatabaseSource` column with the relevant database source  
 
 ```
 # Run BLASTp on transdecoder predicted proteins
@@ -41,7 +41,10 @@ UPDATE Blast_tax SET DatabaseSource='nt' WHERE DatabaseSource='';\n\
 COMMIT;\n" | sqlite Trinotate.sqlite
 ```
 
-Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well. Make sure to use `TrinityID` as the sequence/protein identifier.  
+5. Modify the SQL query in Shinotate to use the new table (in the settings tab)  
+
+Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well and joined together to provide a more comprehensive annotation for each script (see example below). Make sure to use `TrinityID` as the sequence/protein identifier. 
+ 
 
 Once all annotation tables were loaded, additional experimental and expression information need to be addressed. (experimental groups, count matrices, differential expression, clustering, etc.). 
 
