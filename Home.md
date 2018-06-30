@@ -2,13 +2,23 @@
 A shiny server app to deliver processed and annotated transcriptome data stored in [Trinotate](https://trinotate.github.io/) databases
 
 ## Main features
+* Select from available transcriptome databases or custom tables  
+* Allow filtering based on keyword/transcript/gene  
+* Download selected sequences or annotation table  
 * Provide basic summarised information (sequences, annotation, expression)  
+### Expression
+* Show selected transcript expression (in a table and graph)  
+* Allow consolidating multiple transcripts under one gene name/symbol   
 * Provide basic plotting (expression)  
-
+### Metadata
+* Provide basic information on the experimental design (samples, replicates), sequencing platform (read files), etc.  
+* Analysis methods/pipeline (Rmarkdown)  
+ 
+ 
 ## Implementation
 ### Hosting
 * Shiny server hosted on a cloud-service (AWS, **NECTAR**, DigitalOcean, etc.) - see [details](http://deanattali.com/2015/05/09/setup-rstudio-shiny-server-digital-ocean/)  
-* Enable user authentication and secure connection (TLS/SSL) - either implemented through `nginx` (see this [guide](https://www.r-bloggers.com/add-authentication-to-shiny-server-with-nginx/)), or can be hosted by a third-party service, such as [Auth0](https://auth0.com/blog/adding-authentication-to-shiny-server/)  
+* Enable user authentication and secure connection (TLS/SSL) - this is available as a built-in functionality in shiny-server pro, but can be implemented in the Shiny-server open source edition through `nginx` (see this [guide](https://www.r-bloggers.com/add-authentication-to-shiny-server-with-nginx/)), or by a third-party service, such as [Auth0](https://auth0.com/blog/adding-authentication-to-shiny-server/)  
 * Mount analysis servers to the cloud-server using `sshfs` - see [details](https://www.digitalocean.com/community/tutorials/how-to-use-sshfs-to-mount-remote-file-systems-over-ssh) (currently not implemented due to performance and stability issues)  
 
 ### Data Preparation
@@ -45,29 +55,9 @@ COMMIT;\n" | sqlite Trinotate.sqlite
 
 Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well and joined together to provide a more comprehensive annotation for each script (see example below). Make sure to use `TrinityID` as the sequence/protein identifier. 
  
-
 Once all annotation tables were loaded, additional experimental and expression information need to be addressed. (experimental groups, count matrices, differential expression, clustering, etc.). 
 
-
-### Homepage
-* Select from available transcriptomes   
-* Provide basic information on Trinity and Trinotate versions, analysis pipeline, etc.    
-
-### Data presentation
-#### Metadata
-* Experimental design  
-* Analysis methods (Rmarkdown)  
-
-#### Transcript information  
-* Select from available transcriptomes  
-* Allow filtering based on keyword/transcript/gene  
-* Download selected sequences or annotation table  
-
-#### Expression
-* Show selected transcript expression (in a table and graph)  
-* Allow consolidating multiple transcripts under one gene name/symbol   
-
-### Alternatives
+## Alternatives
 * [https://trinotate.github.io/TrinotateWeb.html](TrinotateWeb) - Graphical Interface for Navigating Trinotate Annotations and Expression Analyses. Part of the Trinotate package, provides similar functionality, but implemented in perl and [canvasXpress](https://canvasxpress.org/html/index.html)  
 * [trinotateR](https://github.com/cstubben/trinotateR) - an R package to summarize annotation reports from Trinotate  
 * 
