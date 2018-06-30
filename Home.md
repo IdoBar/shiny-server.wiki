@@ -67,3 +67,7 @@ Once all annotation tables were loaded, additional experimental and expression i
 * Show selected transcript expression (in a table and graph)  
 * Allow consolidating multiple transcripts under one gene name/symbol   
 
+### Alternatives
+* [https://trinotate.github.io/TrinotateWeb.html](TrinotateWeb) - Graphical Interface for Navigating Trinotate Annotations and Expression Analyses. Part of the Trinotate package, provides similar functionality, but implemented in perl and [canvasXpress](https://canvasxpress.org/html/index.html)  
+* [trinotateR](https://github.com/cstubben/trinotateR) - an R package to summarize annotation reports from Trinotate  
+* 
