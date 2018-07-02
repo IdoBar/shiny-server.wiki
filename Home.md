@@ -2,6 +2,7 @@
 A shiny app to deliver processed and annotated transcriptome data stored in [Trinotate](https://trinotate.github.io/) databases
 
 ## Main features
+### Annotation
 * Select from available transcriptome databases or custom tables  
 * Allow filtering based on keyword/transcript/gene  
 * Download selected sequences or annotation table  
