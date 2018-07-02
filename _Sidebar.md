@@ -1,6 +1,6 @@
-# My menu
+# Content
 * [Shinotate Home][home]
-* [Implementation documentation][implementation]
+* [Implementation guide][implementation]
 * [Alternatives to Shinotate][alternatives]
 
 [home]: https://github.com/IdoBar/shiny-server/wiki
