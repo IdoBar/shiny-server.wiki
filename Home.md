@@ -1,5 +1,5 @@
 # Shinotate
-A shiny server app to deliver processed and annotated transcriptome data stored in [Trinotate](https://trinotate.github.io/) databases
+A shiny app to deliver processed and annotated transcriptome data stored in [Trinotate](https://trinotate.github.io/) databases
 
 ## Main features
 * Select from available transcriptome databases or custom tables  
