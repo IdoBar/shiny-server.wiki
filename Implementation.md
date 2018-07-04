@@ -38,9 +38,11 @@ COMMIT;\n" | sqlite Trinotate.sqlite
 ```
 ### Custom Annotation tables
 Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well and joined together to provide a more comprehensive annotation for each transcript. Make sure to use `TrinityID` as the sequence/protein identifier.  
-The animation below demonstrates how to use the `Trinotate db settings` button to enter custom SQL queries or change the source Trinotate db file. Note that selecting a file displays a list of the underlying tables in the db, easing the writing of the query.
+The animation below demonstrates how to use the `Trinotate db settings` button to enter custom SQL queries or change the source Trinotate db file. Note that selecting a file displays a list of the underlying tables in the db, to assist in identifying the table names and constructing the query.
+
 
 [[/images/screencasts/db_settings.gif|Shinotate db settings]]
+
  
 
 ### Samples and Expression tables
