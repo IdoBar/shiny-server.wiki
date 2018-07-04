@@ -4,7 +4,7 @@
 * Mount analysis servers to the cloud-server using `sshfs` - see this [guide](https://www.digitalocean.com/community/tutorials/how-to-use-sshfs-to-mount-remote-file-systems-over-ssh) from Digital Ocean (currently not implemented due to performance and stability issues)  
 
 ## Data Preparation
-Shinotate connects to a Trinotate `.sqlite` database and assumes that it had been populated with the standard BLAST, GO and Pfam annotations, following the steps detailed in the Trinotate documentation. Shinotate will present by default the standard BLAST annotation table, but quite often (specially when analysing non-model species), a custom BLAST is performed against the general non-redundant nucleotide and protein NCBI databases (nt/nr, respectively). Shinotate can use these additional annotation tables and they should be loaded into the Trinotate database, as follows:
+**Shinotate** connects to a Trinotate `.sqlite` database and assumes that it had been populated with the standard BLAST, GO and Pfam annotations, following the steps detailed in the Trinotate documentation. Shinotate will present by default the standard BLAST annotation table, but quite often (specially when analysing non-model species), a custom BLAST is performed against the general non-redundant nucleotide and protein NCBI databases (nt/nr, respectively). **Shinotate** can use these additional annotation tables and they should be loaded into the Trinotate database, as follows:
    
 1. Annotate the predicted protein/nucleotide sequences against the chosen database with BLASTp/BLASTn  
 2. Make sure to use `-outfmt 6` (tabular, additional fields such as taxonomy groups are optional)  
@@ -33,10 +33,10 @@ UPDATE Blast_tax SET DatabaseSource='nt' WHERE DatabaseSource='';\n\
 COMMIT;\n" | sqlite Trinotate.sqlite
 ```
 
-5. Modify the SQL query in Shinotate to use the new table (in the settings icon on the side bar)  
+5. Modify the SQL query in **Shinotate** to use the new table (in the settings icon on the side bar)  
 
 Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well and joined together to provide a more comprehensive annotation for each script (see example below). Make sure to use `TrinityID` as the sequence/protein identifier. 
  
 Once all annotation tables were loaded, additional experimental and expression information need to be added (such as experimental groups, count matrices, differential expression, clustering, etc.).  Loading this additional information can be performed by the `runMe.sh` script provided with Trinotate, but only if the analysis pipeline followed the exact steps detailed in the [Trinity DE guide](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Trinity-Differential-Expression). To load these tables separately from the main pipeline, one should extract and modify the relevant commands from the _Load Expression info and DE analysis results for Trinotate-web_ section of the [runMe.sh script](https://github.com/Trinotate/Trinotate/blob/master/sample_data/runMe.sh).  The documentation of this process is scarce and the above was found from searching through Trinity and Trinotate Google mailing list groups ([comment by Brian Haas](https://groups.google.com/d/msg/trinityrnaseq-users/cw-FyjW2ELY/5SjG96kDDwAJ)).  
 
-Given the restrictive nature of the procedure mentioned above, Shinotate enables the user to load custom sample tables and count matrices (raw or normalised), perform count normalisation if requested, produce exploratory data analysis PCA plots, exclude outlier samples and plot normalised expression of selected genes/transcripts.
+Given the restrictive nature of the procedure mentioned above, **Shinotate** enables the user to load custom sample tables and count matrices (raw or normalised), perform count normalisation if requested, produce exploratory data analysis PCA plots, exclude outlier samples and plot normalised expression of selected genes/transcripts.
