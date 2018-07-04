@@ -10,10 +10,13 @@
 2. Make sure to use `-outfmt 6` (tabular, additional fields such as taxonomy groups are optional)  
 3. Create a table for the custom BLAST results and import the results table into it  
 4. Add to the same table any additional BLAST results and populate the `DatabaseSource` column with the relevant database source  
+5. Modify the SQL query in **Shinotate** to use the new table (in the settings icon on the side bar)  
+
 Example code:  
 ```
 # Run BLASTp on transdecoder predicted proteins
-blastp -db nr -outfmt "6 std stitle staxids sscinames scomnames" -max_target_seqs 1 -max_hsps 1 -evalue 1e-7 -query input.fasta.transdecoder.pep -num_threads 4 > output.blastp.nr.outfmt6
+blastp -db nr -outfmt "6 std stitle staxids sscinames scomnames" -max_target_seqs 1 -max_hsps 1\
+ -evalue 1e-7 -query input.fasta.transdecoder.pep -num_threads 4 > output.blastp.nr.outfmt6
 
 # load BLASTp results to Trinotate
 printf "BEGIN TRANSACTION;\n\
@@ -33,9 +36,9 @@ UPDATE Blast_tax SET DatabaseSource='nt' WHERE DatabaseSource='';\n\
 COMMIT;\n" | sqlite Trinotate.sqlite
 ```
 
-5. Modify the SQL query in **Shinotate** to use the new table (in the settings icon on the side bar)  
+Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well and joined together to provide a more comprehensive annotation for each transcript (see example below). Make sure to use `TrinityID` as the sequence/protein identifier.  
 
-Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well and joined together to provide a more comprehensive annotation for each script (see example below). Make sure to use `TrinityID` as the sequence/protein identifier. 
+![Shinotate db settings](https://gfycat.com/MedicalVengefulDrake)
  
 Once all annotation tables were loaded, additional experimental and expression information need to be added (such as experimental groups, count matrices, differential expression, clustering, etc.).  Loading this additional information can be performed by the `runMe.sh` script provided with Trinotate, but only if the analysis pipeline followed the exact steps detailed in the [Trinity DE guide](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Trinity-Differential-Expression). To load these tables separately from the main pipeline, one should extract and modify the relevant commands from the _Load Expression info and DE analysis results for Trinotate-web_ section of the [runMe.sh script](https://github.com/Trinotate/Trinotate/blob/master/sample_data/runMe.sh).  The documentation of this process is scarce and the above was found from searching through Trinity and Trinotate Google mailing list groups ([comment by Brian Haas](https://groups.google.com/d/msg/trinityrnaseq-users/cw-FyjW2ELY/5SjG96kDDwAJ)).  
 
