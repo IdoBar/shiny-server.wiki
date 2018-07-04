@@ -1,4 +1,4 @@
-# Content
+# Shinotate manual
 * [Shinotate Home][home]
 * [Implementation guide][implementation]
 * [Alternatives to Shinotate][alternatives]
