@@ -38,12 +38,13 @@ COMMIT;\n" | sqlite Trinotate.sqlite
 ```
 ### Custom Annotation tables
 Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well and joined together to provide a more comprehensive annotation for each transcript. Make sure to use `TrinityID` as the sequence/protein identifier.  
-The animation below demonstrates how to use the `Trinotate db settings` button to enter custom SQL queries or change the source Trinotate db file. Note that selecting a file displays a list of the underlying tables in the db, to assist in identifying the table names and constructing the query.
 
+:information_source:  The animation below demonstrates how to use the `Trinotate db settings` button (green gear button on the side bar) to enter custom SQL queries or change the source Trinotate db file. Note that selecting a file displays a list of the underlying tables in the db, to assist in identifying the table names and constructing the query.
 
-[[/images/screencasts/db_settings.gif|Shinotate db settings]]
+<kbd>
+  [[/images/screencasts/db_settings.gif|Shinotate db settings]]
+</kbd>
 
- 
 
 ### Samples and Expression tables
 Once all annotation tables were loaded, additional experimental and expression information need to be added (such as experimental groups, count matrices, differential expression, clustering, etc.).  Loading this additional information can be performed by the `runMe.sh` script provided with Trinotate, but only if the analysis pipeline followed the exact steps detailed in the [Trinity DE guide](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Trinity-Differential-Expression). To load these tables separately from the main pipeline, one should extract and modify the relevant commands from the _Load Expression info and DE analysis results for Trinotate-web_ section of the [runMe.sh script](https://github.com/Trinotate/Trinotate/blob/master/sample_data/runMe.sh).  The documentation of this process is scarce and the above was found from searching through Trinity and Trinotate Google mailing list groups ([comment by Brian Haas](https://groups.google.com/d/msg/trinityrnaseq-users/cw-FyjW2ELY/5SjG96kDDwAJ)).  
