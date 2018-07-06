@@ -1,1 +1,1 @@
-__Shinotate__ - Transcriptome annotation and exploration shiny app. :copyright: Ido Bar
+__Shinotate__ - A shiny app for transcriptome annotation and exploration :copyright: Ido Bar
