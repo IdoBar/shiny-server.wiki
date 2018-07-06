@@ -2,15 +2,23 @@
 A shiny app to deliver processed and annotated transcriptome data stored in [Trinotate](https://trinotate.github.io/) databases
 
 ## Main features
+### Transcriptome Stats
+* Summarise number of annotated features (table)  
+* Show ExN50 plot [Transcriptome-Contig-Nx-and-ExN50-stats](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Transcriptome-Contig-Nx-and-ExN50-stats)  
+ 
 ### Annotation
-* Select from available transcriptome databases or custom tables  
+* Select from available transcriptome databases and custom annotation tables  
 * Allow filtering based on keyword/transcript/gene  
-* Download selected sequences or annotation table  
-* Provide basic summarised information (sequences, annotation, expression)  
+* Download selected sequences and annotation table  
+* Summarise annotation metrics, such as PFam domains and KEGG pathways (as table/infographics)
+
 ### Expression
-* Show selected transcript expression (in a table and graph)  
+* Show selected transcript expression (in a table/graph)  
 * Allow consolidating multiple transcripts under one gene name/symbol   
-* Provide basic plotting (expression)  
+* Provide basic plotting of normalised expression data  
+
 ### Metadata
 * Provide basic information on the experimental design (samples, replicates), sequencing platform (read files), etc.  
+* EDA of expression data per sample (PCA plot)  
+* Selection/exclusion of samples from the analysis  
 * Analysis methods/pipeline (Rmarkdown)
