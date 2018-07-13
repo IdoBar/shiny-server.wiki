@@ -8,7 +8,7 @@
 **Shinotate** connects to a Trinotate `.sqlite` database and assumes that it had been populated with the standard BLAST, GO and Pfam annotations, following the steps detailed in the Trinotate documentation. Shinotate will present by default the standard BLAST annotation table, but quite often (specially when analysing non-model species), a custom BLAST is performed against the general non-redundant nucleotide and protein NCBI databases (nt/nr, respectively). **Shinotate** can use these additional annotation tables and they should be loaded into the Trinotate database, as follows:
    
 1. Annotate the predicted protein/nucleotide sequences against the chosen database with BLASTp/BLASTn  
-2. Make sure to use `-outfmt 6` (tabular, additional fields such as taxonomy groups are optional)  
+2. Make sure to use `-outfmt 6` (tabular format), but additional fields such as taxonomy ids `staxids` and full description `stitle` are highly recommended (see example below and full specification of available fields at the [Metagenomics wiki](http://www.metagenomics.wiki/tools/blast/blastn-output-format-6))    
 3. Create a table for the custom BLAST results and import the results table into it  
 4. Add to the same table any additional BLAST results and populate the `DatabaseSource` column with the relevant database source  
 5. Modify the SQL query in **Shinotate** to use the new table (in the settings icon on the side bar)  
