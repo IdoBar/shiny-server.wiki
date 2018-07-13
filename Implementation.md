@@ -30,10 +30,11 @@ UPDATE Blast_tax SET DatabaseSource='nr' WHERE DatabaseSource='';\n\
 CREATE INDEX Blast_tax_ID_idx ON Blast_tax (TrinityID, BitScore);\n\
 COMMIT;\n" | sqlite Trinotate.sqlite
 
-# Load BLASTn results to Trinotate (ignore import warnings about number of columns)
+# Load BLASTn results to Trinotate 
 printf "BEGIN TRANSACTION;\n\
-.import input.fasta.blastn.nt.outfmt6 Blast_tax\n\
-UPDATE Blast_tax SET DatabaseSource='nt' WHERE DatabaseSource='';\n\
+.import input.fasta.blastn.nt.outfmt6 Blastn_temp\n\
+INSERT INTO Blast_tax SELECT *,'nt' FROM Blastn_temp;\n\
+DROP TABLE Blastn_temp;\n\
 COMMIT;\n" | sqlite Trinotate.sqlite
 ```
 ### Custom Annotation tables
@@ -50,3 +51,14 @@ Additional tables containing other annotations, such as InterPro and KEGG can be
 Once all annotation tables were loaded, additional experimental and expression information need to be added (such as experimental groups, count matrices, differential expression, clustering, etc.).  Loading this additional information can be performed by the `runMe.sh` script provided with Trinotate, but only if the analysis pipeline followed the exact steps detailed in the [Trinity DE guide](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Trinity-Differential-Expression). To load these tables separately from the main pipeline, one should extract and modify the relevant commands from the _Load Expression info and DE analysis results for Trinotate-web_ section of the [runMe.sh script](https://github.com/Trinotate/Trinotate/blob/master/sample_data/runMe.sh).  The documentation of this process is scarce and the above was found from searching through Trinity and Trinotate Google mailing list groups ([comment by Brian Haas](https://groups.google.com/d/msg/trinityrnaseq-users/cw-FyjW2ELY/5SjG96kDDwAJ)).  
 
 Given the restrictive nature of the procedure mentioned above, **Shinotate** was designed to enable the user to load custom sample tables and count matrices (raw or normalised), perform count normalisation if requested, produce exploratory data analysis PCA plots, exclude outlier samples and plot normalised expression of selected genes/transcripts.
+
+:information_source: To load a custom samples table (must be named samples_table), create a tab delimited file containing the sample id in the first column (make sure to use the same sample names used to produce the count matrix).  
+Example code:
+```
+# Load samples table results to Trinotate 
+printf "BEGIN TRANSACTION;\n\
+.mode tabs\n\
+.headers on\n\
+.import samples_table.txt samples_table\n\
+COMMIT;\n" | sqlite Trinotate.sqlite
+```
