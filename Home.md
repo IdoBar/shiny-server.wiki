@@ -1,6 +1,6 @@
 # Shinotate
 A shiny app to deliver processed and annotated transcriptome data stored in [Trinotate](https://trinotate.github.io/) databases
-
+[![Shinotate at use!R](http://img.youtube.com/vi/3cRG-wyxrtM/0.jpg)](https://www.youtube.com/watch?v=3cRG-wyxrtM "Shinotate at use!R")
 ## Main features
 ### Transcriptome Stats
 * Summarise number of annotated features (table)  
@@ -10,7 +10,7 @@ A shiny app to deliver processed and annotated transcriptome data stored in [Tri
 * Select from available transcriptome databases and custom annotation tables  
 * Allow filtering based on keyword/transcript/gene  
 * Download selected sequences and annotation table  
-* Summarise annotation metrics, such as PFam domains and KEGG pathways (as table/infographics)
+* Summarise annotation metrics, such as Pfam domains and KEGG pathways (as table/infographics)
 
 ### Expression
 * Show selected transcript expression (in a table/graph)  
