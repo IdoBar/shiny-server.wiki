@@ -1,6 +1,9 @@
 # Shinotate
-A shiny app to deliver processed and annotated transcriptome data stored in [Trinotate](https://trinotate.github.io/) databases
+A shiny app for querying processed and annotated transcriptome data stored in [Trinotate](https://trinotate.github.io/) databases.  
+
+Watch a brief introduction to Shinotate below (from the useR!2018 conference):  
 [![Shinotate at use!R](http://img.youtube.com/vi/3cRG-wyxrtM/0.jpg)](https://www.youtube.com/watch?v=3cRG-wyxrtM "Shinotate at use!R")
+
 ## Main features
 ### Transcriptome Stats
 * Summarise number of annotated features (table)  
