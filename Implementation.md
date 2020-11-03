@@ -19,25 +19,23 @@ Example code:
 blastp -db nr -outfmt "6 std stitle staxids sscinames scomnames" -max_target_seqs 1 -max_hsps 1\
  -evalue 1e-7 -query input.fasta.transdecoder.pep -num_threads 4 > output.blastp.nr.outfmt6
 
+gawk -F "\t" -v OFS="\t" '{print $0, "nr"}' output.blastp.nr.outfmt6 > blastp.temp
 # load BLASTp results to Trinotate
 printf "BEGIN TRANSACTION;\n\
 CREATE TABLE Blast_tax (TrinityID, Accession,PercentIdentity REAL, length INT, MisMatch INT,GapOpen INT,\
 QueryStart REAL,QueryEnd REAL,SubjecttStart REAL,SubjectEnd REAL,Evalue REAL,BitScore REAL, Description, \
-Tax_id, Tax_name, Common_name);\n\
+Tax_id, Tax_name, Common_name, DatabaseSource);\n\
 .mode tabs\n\
-.import output.blastp.nr.outfmt6 Blast_tax\n\
-ALTER TABLE Blast_tax ADD COLUMN DatabaseSource varchar default '';\n\
-UPDATE Blast_tax SET DatabaseSource='nr' WHERE DatabaseSource='';\n\
+.import blastp.temp Blast_tax\n\
 CREATE INDEX Blast_tax_ID_idx ON Blast_tax (TrinityID, BitScore);\n\
-COMMIT;\n" | sqlite Trinotate.sqlite
+COMMIT;\n" | sqlite3 Trinotate.sqlite
 
+gawk -F "\t" -v OFS="\t" '{print $0, "nt"}' input.fasta.blastn.nt.outfmt6 > blastn.temp
 # Load BLASTn results to Trinotate 
 printf "BEGIN TRANSACTION;\n\
 .mode tabs\n\
-.import input.fasta.blastn.nt.outfmt6 Blastn_temp\n\
-INSERT INTO Blast_tax SELECT *,'nt' FROM Blastn_temp;\n\
-DROP TABLE Blastn_temp;\n\
-COMMIT;\n" | sqlite Trinotate.sqlite
+.import blastn.temp Blastn_temp\n\
+COMMIT;\n" | sqlite3 Trinotate.sqlite
 ```
 ### Custom Annotation tables
 Additional tables containing other annotations, such as InterPro and KEGG can be loaded as well and joined together to provide a more comprehensive annotation for each transcript. Make sure to use `TrinityID` as the sequence/protein identifier.  
