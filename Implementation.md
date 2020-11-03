@@ -24,6 +24,7 @@ printf "BEGIN TRANSACTION;\n\
 CREATE TABLE Blast_tax (TrinityID, Accession,PercentIdentity REAL, length INT, MisMatch INT,GapOpen INT,\
 QueryStart REAL,QueryEnd REAL,SubjecttStart REAL,SubjectEnd REAL,Evalue REAL,BitScore REAL, Description, \
 Tax_id, Tax_name, Common_name);\n\
+.mode tabs\n\
 .import output.blastp.nr.outfmt6 Blast_tax\n\
 ALTER TABLE Blast_tax ADD COLUMN DatabaseSource varchar default '';\n\
 UPDATE Blast_tax SET DatabaseSource='nr' WHERE DatabaseSource='';\n\
@@ -32,6 +33,7 @@ COMMIT;\n" | sqlite Trinotate.sqlite
 
 # Load BLASTn results to Trinotate 
 printf "BEGIN TRANSACTION;\n\
+.mode tabs\n\
 .import input.fasta.blastn.nt.outfmt6 Blastn_temp\n\
 INSERT INTO Blast_tax SELECT *,'nt' FROM Blastn_temp;\n\
 DROP TABLE Blastn_temp;\n\
